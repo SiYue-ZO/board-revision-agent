@@ -1,0 +1,8 @@
+# Build output and local runs
+/target/
+/runs/
+
+# Local project configuration and credentials
+/board.toml
+/.env
+/.env.*

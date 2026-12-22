@@ -1,0 +1,37 @@
+[package]
+name = "board-revision"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+
+[features]
+default = ["desktop"]
+desktop = ["dep:eframe", "dep:rfd"]
+
+[[bin]]
+name = "board-revision-gui"
+path = "src/bin/board-revision-gui.rs"
+required-features = ["desktop"]
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+eframe = { version = "0.33", default-features = false, features = ["default_fonts", "glow", "x11"], optional = true }
+fs4 = { version = "0.13", features = ["sync"] }
+pdf-extract = "0.12"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "native-tls"] }
+rfd = { version = "0.15", optional = true }
+scraper = "0.24"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serialport = { version = "4", default-features = false }
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.9"
+uuid = { version = "1", features = ["v4"] }
+wait-timeout = "0.2"
+walkdir = "2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_UI_Shell", "Win32_System_Com"] }

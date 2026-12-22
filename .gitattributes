@@ -1,0 +1,4 @@
+* text=auto
+
+# Keep vendored files byte-for-byte for sources.lock.json.
+third_party/easyeda/** -text
